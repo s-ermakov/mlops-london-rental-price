@@ -11,10 +11,10 @@ class Listing(BaseModel):
     latitude: float
     longitude: float
     accommodates: int
-    bathrooms: float
-    bedrooms: int
-    beds: int
-    minimum_nights: int
+    bathrooms: float | None
+    bedrooms: float | None
+    beds: float | None
+    minimum_nights: float | None
     neighbourhood_cleansed: str
     property_type: str
     room_type: str
@@ -37,6 +37,11 @@ app = FastAPI(lifespan=lifespan)
 @app.post("/predict")
 def predict(listing: Listing):
     data = pd.DataFrame([listing.model_dump()])
+
+    nullable_features = ["bathrooms", "bedrooms", "beds", "minimum_nights"]
+
+    data[nullable_features] = data[nullable_features].astype(float)
+
     prediction = app.state.pipeline.predict(data)
 
     return {"prediction": round(float(prediction[0]), 2)}
