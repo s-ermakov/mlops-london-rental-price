@@ -1,0 +1,15 @@
+services:
+  train:
+    build:
+      context: .
+      dockerfile: Dockerfile.train
+    env_file:
+      - .env
+    environment:
+      MODEL_PATH: /models/model.pkl
+    volumes:
+      - model_data:/models
+
+volumes:
+  model_data:
+    name: london-rental-model
