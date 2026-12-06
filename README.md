@@ -102,17 +102,11 @@
 
 Результаты на тестовой выборке:
 
+1) MAE: 98,51
 
+2) RMSE: 283,02
 
-| Метрика | Значение |
-
-|---|---:|
-
-| MAE | 98.51 |
-
-| RMSE | 283.02 |
-
-| R^2 | 0.2104 |
+3) R^2: 0,2104
 
 
 
@@ -122,61 +116,29 @@
 
 **4. Структура проекта**
 
-
-
-```text
-
 mlops-london-rental-price/
 
-├── 01\_training.ipynb
+- 01\_training.ipynb (Анализ данных, предобработка, обучение и оценка модели)
 
-├── 02\_pipeline.ipynb
+- 02\_pipeline.ipynb (Создание, сохранение и загрузка Pipelin'а)
 
-├── train.py
+- train.py (Автоматическое обучение модели)
 
-├── api.py
+- api.py (API для получения предсказаний)
 
-├── Dockerfile.train
+- Dockerfile.train (Сборка образа для обучения)
 
-├── Dockerfile.api
+- Dockerfile.api (Сборка образа для API)
 
-├── compose.yaml
+- compose.yaml (Настройка совместной работы контейнеров)
 
-├── requirements.txt
+- requirements.txt (Версии используемых библиотек)
 
-├── .gitignore
+- .gitignore (Исключение секретов и временных файлов из Git)
 
-├── .dockerignore
+- .dockerignore (Исключение ненужных файлов из контекста сборки Docker)
 
-└── README.md
-
-```
-
-
-
-| Файл | Назначение |
-
-|---|---|
-
-| 01\_training.ipynb | Анализ данных, предобработка, обучение и оценка модели |
-
-| 02\_pipeline.ipynb | Создание, сохранение и загрузка Pipeline |
-
-| train.py | Автоматическое обучение модели |
-
-| api.py | API для получения предсказаний |
-
-| Dockerfile.train | Сборка образа для обучения |
-
-| Dockerfile.api | Сборка образа для API |
-
-| compose.yaml | Настройка совместной работы контейнеров |
-
-| requirements.txt | Версии используемых библиотек |
-
-| .gitignore | Исключение секретов и временных файлов из Git |
-
-| .dockerignore | Исключение ненужных файлов из контекста сборки Docker |
+- README.md
 
 
 
@@ -184,25 +146,25 @@ mlops-london-rental-price/
 
 
 
-\- Python 3.13
+- Python 3.13
 
-\- Pandas и NumPy
+- Pandas и NumPy
 
-\- Scikit-learn
+- Scikit-learn
 
-\- Boto3
+- Boto3
 
-\- Pickle
+- Pickle
 
-\- FastAPI
+- FastAPI
 
-\- Pydantic
+- Pydantic
 
-\- Uvicorn
+- Uvicorn
 
-\- Docker и Docker Compose
+- Docker и Docker Compose
 
-\- Git и GitHub
+- Git и GitHub
 
 
 
@@ -348,30 +310,28 @@ http://localhost:8000
 
 {
 
-&#x20;   "latitude": 51.5074,
+  "latitude": 51.5074,
 
-&#x20;   "longitude": -0.1278,
+  "longitude": -0.1278,
 
-&#x20;   "accommodates": 4,
+  "accommodates": 4,
 
-&#x20;   "bathrooms": 1,
+  "bathrooms": 1,
 
-&#x20;   "bedrooms": 2,
+  "bedrooms": 2,
 
-&#x20;   "beds": 2,
+  "beds": 2,
 
-&#x20;   "minimum\_nights": 3,
+  "minimum\_nights": 3,
 
-&#x20;   "neighbourhood\_cleansed": "Westminster",
+  "neighbourhood\_cleansed": "Westminster",
 
-&#x20;   "property\_type": "Entire rental unit",
+  "property\_type": "Entire rental unit",
 
-&#x20;   "room\_type": "Entire home/apt"
+  "room\_type": "Entire home/apt"
 
 }
-
 ```
-
 
 
 Пример HTTP-запроса через PowerShell:
@@ -382,25 +342,25 @@ http://localhost:8000
 
 $body = @{
 
-&#x20;   latitude = 51.5074
+  latitude = 51.5074
 
-&#x20;   longitude = -0.1278
+  longitude = -0.1278
 
-&#x20;   accommodates = 4
+  accommodates = 4
 
-&#x20;   bathrooms = 1
+  bathrooms = 1
 
-&#x20;   bedrooms = 2
+  bedrooms = 2
 
-&#x20;   beds = 2
+  beds = 2
 
-&#x20;   minimum\_nights = 3
+  minimum\_nights = 3
 
-&#x20;   neighbourhood\_cleansed = "Westminster"
+  neighbourhood\_cleansed = "Westminster"
 
-&#x20;   property\_type = "Entire rental unit"
+  property\_type = "Entire rental unit"
 
-&#x20;   room\_type = "Entire home/apt"
+  room\_type = "Entire home/apt"
 
 } | ConvertTo-Json
 
@@ -420,7 +380,7 @@ Invoke-RestMethod -Uri "http://localhost:8000/predict" -Method Post -ContentType
 
 {
 
-&#x20;   "prediction": 511.3
+  "prediction": 511.3
 
 }
 
@@ -440,13 +400,13 @@ Invoke-RestMethod -Uri "http://localhost:8000/predict" -Method Post -ContentType
 
 
 
-\- feature/training
+- feature/training
 
-\- feature/pipeline
+- feature/pipeline
 
-\- feature/docker-batch
+- feature/docker-batch
 
-\- feature/docker-api
+- feature/docker-api
 
 
 
